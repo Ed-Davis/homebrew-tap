@@ -16,25 +16,45 @@ jobs:
       matrix:
         mac: [macos-15, macos-15-intel]   # Apple silicon and Intel
     runs-on: ${{ matrix.mac }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
     steps:
     - uses: actions/checkout@v4
       with:
         persist-credentials: false
-    - name: Install, look and remove
-      env:
-        HOMEBREW_NO_AUTO_UPDATE: 1
-        HOMEBREW_NO_INSTALL_CLEANUP: 1
+    - name: Add this tap
+      timeout-minutes: 10
       run: |
         set -euo pipefail
-        brew update --quiet; brew --version
+        [ "$(uname -m)" = x86_64 ] || brew update --quiet
+        brew --version
         brew tap ed-davis/tap "$GITHUB_WORKSPACE"
         git -C "$(brew --repository ed-davis/tap)" log -1 --oneline
-        brew install --cask ed-davis/tap/sumac-helper
+    - name: Install
+      timeout-minutes: 10
+      run: brew install --cask ed-davis/tap/sumac-helper
+    - name: Look at it and open it
+      timeout-minutes: 5
+      run: |
+        set -euo pipefail
         app="/Applications/SuMac Helper.app"
         spctl --assess --type exec --verbose "$app"
-        /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" -c "Print :CFBundleShortVersionString" -c "Print :LSMinimumSystemVersion" "$app/Contents/Info.plist"
+        /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist"
+        open "$app"; sleep 8; pgrep -x "SuMac Helper"
+    # Homebrew's own checks say the same on any Mac, so only once.
+    - name: Homebrew's checks
+      if: matrix.mac == 'macos-15'
+      timeout-minutes: 10
+      run: |
+        set -euo pipefail
         brew style ed-davis/tap
         brew audit --cask --online ed-davis/tap/sumac-helper
         brew livecheck --cask ed-davis/tap/sumac-helper
+    - name: Remove
+      timeout-minutes: 5
+      run: |
+        set -euo pipefail
+        killall "SuMac Helper"; sleep 2
         brew uninstall --cask ed-davis/tap/sumac-helper
-        [ ! -e "$app" ]
+        [ ! -e "/Applications/SuMac Helper.app" ]
