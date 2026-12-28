@@ -4,7 +4,7 @@ Mac software by Ed Davis (Skootaman), for [Homebrew](https://brew.sh).
 
 ## SuMac Helper
 
-The free Mac companion to SuMac Terminal, for opening your Mac's terminal from your iPhone or iPad. It needs an Apple silicon Mac with macOS 14 or later.
+The free Mac companion to SuMac Terminal, for opening your Mac's terminal from your iPhone or iPad. It needs an Apple silicon or Intel Mac with macOS 14 or later.
 
 ```
 brew install --cask ed-davis/tap/sumac-helper

@@ -11,7 +11,11 @@ permissions:
 
 jobs:
   check:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-15-intel]   # Apple silicon and Intel
+    runs-on: ${{ matrix.mac }}
     steps:
     - uses: actions/checkout@v4
       with:

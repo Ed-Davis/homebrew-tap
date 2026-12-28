@@ -1,6 +1,6 @@
 cask "sumac-helper" do
-  version "1.2"
-  sha256 "583c135861b622cb8a585525bc1f92a629683e290813d31d0c46c31d3ab6d936"
+  version "1.2.1"
+  sha256 "d10ee23078707421d06758603de2d7218a5f0c7e0c53c85a185ac111311f111f"
 
   url "https://skootaman.uk/sumac/SuMac-Helper-#{version}.dmg"
   name "SuMac Helper"
@@ -15,7 +15,6 @@ cask "sumac-helper" do
   end
 
   auto_updates true
-  depends_on arch: :arm64
   depends_on macos: :sonoma
 
   app "SuMac Helper.app"
