@@ -41,6 +41,8 @@ jobs:
         app="/Applications/SuMac Helper.app"
         spctl --assess --type exec --verbose "$app"
         /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist"
+        # Nobody's here to click Open when macOS asks about a download.
+        xattr -dr com.apple.quarantine "$app"
         open "$app"; sleep 8; pgrep -x "SuMac Helper"
     # Homebrew's own checks say the same on any Mac, so only once.
     - name: Homebrew's checks
