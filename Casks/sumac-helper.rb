@@ -1,6 +1,6 @@
 cask "sumac-helper" do
-  version "1.2.1"
-  sha256 "d10ee23078707421d06758603de2d7218a5f0c7e0c53c85a185ac111311f111f"
+  version "1.2.2"
+  sha256 "670dc2c83d21dc93f53d4a03879b79e872b8bf22026c6eb90bf8cf060df8ca7d"
 
   url "https://skootaman.uk/sumac/SuMac-Helper-#{version}.dmg"
   name "SuMac Helper"
